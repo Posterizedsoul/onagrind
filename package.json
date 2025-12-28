@@ -1,0 +1,24 @@
+{
+  "name": "focus-clock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --cwd backend dev & bun run --cwd frontend dev",
+    "dev:backend": "bun run --cwd backend dev",
+    "dev:frontend": "bun run --cwd frontend dev",
+    "build": "bun run --cwd frontend build",
+    "start": "bun run --cwd backend start",
+    "install:all": "cd backend && bun install && cd ../frontend && bun install"
+  },
+  "keywords": [
+    "clock",
+    "pomodoro",
+    "focus",
+    "study",
+    "timer",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT"
+}

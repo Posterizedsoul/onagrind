@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #6366f1;
+    --color-accent: #818cf8;
+    --color-background: #09090b;
+    --color-surface: #18181b;
+    --color-surface-hover: #27272a;
+    --color-text: #fafafa;
+    --color-text-muted: #71717a;
+    --color-border: #27272a;
+  }
+
+  html {
+    @apply antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Removed global transition for performance */
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Font family classes */
+.font-inter { font-family: 'Inter', system-ui, sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', 'SF Mono', monospace; }
+.font-serif { font-family: 'Playfair Display', Georgia, serif; }
+.font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+.font-system { font-family: system-ui, -apple-system, sans-serif; }
+.font-geist { font-family: 'Geist', system-ui, sans-serif; }
+.font-jetbrains { font-family: 'JetBrains Mono', monospace; }
+.font-fira { font-family: 'Fira Code', 'JetBrains Mono', monospace; }
+.font-ibm { font-family: 'IBM Plex Mono', monospace; }
+.font-source { font-family: 'Source Code Pro', monospace; }
+
+/* Clock sizes */
+.text-clock-sm { font-size: clamp(3rem, 12vw, 5rem); }
+.text-clock-md { font-size: clamp(4rem, 18vw, 8rem); }
+.text-clock-lg { font-size: clamp(5rem, 22vw, 12rem); }
+.text-clock-xl { font-size: clamp(6rem, 28vw, 16rem); }
+
+@layer components {
+  .toggle {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full cursor-pointer;
+    background: var(--color-border);
+    transition: background-color 0.15s;
+  }
+  .toggle[data-state='checked'] {
+    background: var(--color-primary);
+  }
+  .toggle-thumb {
+    @apply inline-block h-4 w-4 rounded-full bg-white shadow-sm;
+    transition: transform 0.15s;
+  }
+  .toggle[data-state='checked'] .toggle-thumb {
+    transform: translateX(1.25rem);
+  }
+  .toggle[data-state='unchecked'] .toggle-thumb {
+    transform: translateX(0.25rem);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-left { padding-left: env(safe-area-inset-left); }
+  .safe-right { padding-right: env(safe-area-inset-right); }
+  .fullscreen-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .text-clock-sm { font-size: clamp(2rem, 15vw, 3rem); }
+  .text-clock-md { font-size: clamp(2.5rem, 18vw, 4rem); }
+  .text-clock-lg { font-size: clamp(3rem, 20vw, 5rem); }
+  .text-clock-xl { font-size: clamp(3.5rem, 22vw, 6rem); }
+  .clock-digit {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+/* spin-reverse animation */ @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
